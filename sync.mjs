@@ -204,7 +204,14 @@ async function main() {
   rotateLog();
   const started = Date.now();
   const env = loadEnv();
-  const dbPath = process.env.AW_DB_PATH || env.AW_DB_PATH || DEFAULT_AW_DB;
+  const dbPath =
+    process.env.AW_DB ||
+    env.AW_DB ||
+    process.env.LOCAL_AW_DB ||
+    env.LOCAL_AW_DB ||
+    process.env.AW_DB_PATH ||
+    env.AW_DB_PATH ||
+    DEFAULT_AW_DB;
 
   if (!fs.existsSync(dbPath)) {
     throw new Error(`找不到 ActivityWatch 数据库: ${dbPath}`);

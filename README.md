@@ -98,6 +98,7 @@ node migrate.mjs
 node sync.mjs              # 增量同步
 node sync.mjs --verify     # 校验本地与远端行数、最大 ID、分桶数量
 node sync.mjs --full       # 清空远端事件表后全量重传
+$env:AW_DB="D:\path\to\peewee-sqlite.v2.db"; node sync.mjs  # 覆盖源库路径（也支持 LOCAL_AW_DB / AW_DB_PATH）
 $env:NEON_DEBUG="1"; node sync.mjs   # 输出网络调试日志到 .neon-debug.log
 ```
 
